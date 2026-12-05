@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  min-height: 90dvh;
+  /* outline: 3px solid red; */
+}
+.garden {
+  /* outline: 3px solid red; */
+  min-height: 80dvh;
+  max-width: 600px;
+  margin: 0 auto;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  grid-auto-rows: minmax(100px, auto);
+}
+.garden > div {
+  border: none;
+  border-radius: 5px;
+  background-color: rgba(114, 226, 146, 0.5);
+  padding: 1em;
+  color: #d9480f;
+}
+.garden {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas:
+    "about   about      work"
+    "art     excited    work"
+    "art     cv         writing"
+    "socials thank-you  thank-you";
+}
+.about     { grid-area: about; }
+.work      { grid-area: work; }
+.art       { grid-area: art; }
+.writing   { grid-area: writing; }
+.excited   { grid-area: excited; }
+.cv        { grid-area: cv; }
+.socials   { grid-area: socials; }
+.thank-you { grid-area: thank-you; }
+.footer {
+    margin: 20px 0;
+    text-align: right;
+}
+
+/* NOISE */
+
+.garden > div {
+  position: relative;
+  isolation: isolate;   /* blending stays inside the plot, not the page */
+}
+/* grain layer: above the dither, below the text */
+.garden > div::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: var(--grain);
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.garden > div {
+  position: relative;
+  isolation: isolate;
+}
+
+.dither-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;          /* one level below the grain */
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.garden > div > button[data-target] {
+  position: relative;
+  z-index: 2;
+}
+
+/* each plot now only names its area and its grain file */
+.art       { grid-area: art;       --grain: url('../assets/grain_art.svg'); }
+.about     { grid-area: about;     --grain: url('../assets/grain_about.svg'); }
+.writing   { grid-area: writing;   --grain: url('../assets/grain_writing.svg'); }
+.excited   { grid-area: excited;   --grain: url('../assets/grain_excited.svg'); }
+.cv        { grid-area: cv;        --grain: url('../assets/grain_cv.svg'); }
+.socials   { grid-area: socials;   --grain: url('../assets/grain_socials.svg'); }
+.thank-you { grid-area: thank-you; --grain: url('../assets/grain_thankyou.svg'); }
+.work      { grid-area: work;      --grain: url('../assets/grain_work.svg'); }
+
+/* MODALS AND POPUPS */
+.popup {
+  width: min(90vw, 550px);
+  max-height: 80dvh;
+  padding: 0;
+  border: 2px solid rgb(233 171 88);
+  border-radius: 5px;
+  color: #d9480f;
+  background: #fff8ec;
+}
+
+.popup[open] {
+  display: flex;          /* only when open, or you'd override display:none */
+  flex-direction: column;
+}
+
+.popup::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.popup h2 {
+  margin: 0;
+  padding: 1em 3em 0.5em 1em;  /* room on the right for the × button */
+}
+
+.popup-content {
+  padding: 0 1em 1em;
+  overflow-y: auto;       /* this is what makes the content scroll */
+}
+
+.popup > button[data-close] {
+  position: absolute;
+  top: 0.5em;
+  right: 0.5em;
+}
+/* DITHERING */
+.work {
+  position: relative;
+  isolation: isolate;
+}
+
+.dither-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  image-rendering: pixelated;
+}
