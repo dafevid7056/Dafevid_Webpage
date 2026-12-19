@@ -1,10 +1,119 @@
+/* -------------------------------------------------------------------------- */
+/*                                    FONTS                                   */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  --font-main: 'Amiamie', Georgia, serif;
+}
+
+/* Light (300) */
+@font-face {
+  font-family: 'Amiamie';
+  src: url('../assets/fonts/Amiamie-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Amiamie';
+  src: url('../assets/fonts/Amiamie-LightItalic.woff2') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Regular (400) */
+@font-face {
+  font-family: 'Amiamie';
+  src: url('../assets/fonts/Amiamie-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Amiamie';
+  src: url('../assets/fonts/Amiamie-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Black (900) */
+@font-face {
+  font-family: 'Amiamie';
+  src: url('../assets/fonts/Amiamie-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Amiamie';
+  src: url('../assets/fonts/Amiamie-BlackItalic.woff2') format('woff2');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
 }
+
+/* -------------------------------------------------------------------------- */
+/*                          BODY AND GENERAL STYLING                          */
+/* -------------------------------------------------------------------------- */
+
 body {
+  font-family: var(--font-main);
+  font-weight: 300;
   min-height: 90dvh;
+  color: #0d0112;
+  font-size: 100%;
+  line-height: 1.6;
+  background-color: transparent;
   /* outline: 3px solid red; */
 }
+
+button {
+  font-family: inherit;
+  font-weight: 400;     /* Regular */
+}
+
+p {
+  font-weight: 300; /* Light */
+}
+
+h1, h2, h3 {
+  font-weight: 900; /* Black */
+}
+
+/* LINKS */
+
+/* Default link state */
+a {
+  color: #90a955;               /* light sage green from app.js */
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;   /* gives the underline a bit of breathing room */
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+/* Hover and keyboard focus states */
+a:hover,
+a:focus-visible {
+  color: #132a13;               /* darkest forest green for contrast */
+  background-color: #ecf39e;    /* pale yellow-green highlight from app.js */
+}
+
+/* Already visited links */
+a:visited {
+  color: #4f772d;               /* medium olive green */
+}
+
+/* Moment the link is clicked */
+a:active {
+  color: #31572c;               /* deep moss green */
+}
+
 .garden {
   /* outline: 3px solid red; */
   min-height: 80dvh;
@@ -30,14 +139,7 @@ body {
     "art     cv         writing"
     "socials thank-you  thank-you";
 }
-.about     { grid-area: about; }
-.work      { grid-area: work; }
-.art       { grid-area: art; }
-.writing   { grid-area: writing; }
-.excited   { grid-area: excited; }
-.cv        { grid-area: cv; }
-.socials   { grid-area: socials; }
-.thank-you { grid-area: thank-you; }
+
 .footer {
     margin: 20px 0;
     text-align: right;
@@ -96,47 +198,68 @@ body {
   width: min(90vw, 550px);
   max-height: 80dvh;
   padding: 0;
-  border: 2px solid rgb(233 171 88);
-  border-radius: 5px;
-  color: #d9480f;
-  background: #fff8ec;
+  color: #f4f1de;
+  background: rgb(19 42 19);           /* fallback detrás del canvas */
+  border: 2px solid rgb(144 169 85);
+  isolation: isolate;
+  --dim: 0.55;
 }
 
 .popup[open] {
-  display: flex;          /* only when open, or you'd override display:none */
+  display: flex;                       /* solo cuando está abierto */
   flex-direction: column;
 }
 
 .popup::backdrop {
-  background: rgb(0 0 0 / 50%);
+  background: rgb(10 25 10 / 60%);     /* tinte verde oscuro detrás del modal */
 }
 
-.popup h2 {
-  margin: 0;
-  padding: 1em 3em 0.5em 1em;  /* room on the right for the × button */
+/* Capas de efectos visuales (z-index 1 y 2) */
+.popup::before {                       /* grano */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: var(--grain);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.popup::after {                        /* velo de oscurecimiento */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgb(8 20 8);
+  opacity: var(--dim);
+  pointer-events: none;
+}
+
+/* Contenido y controles (z-index 3 y 4) */
+.popup > h2 {
+  position: relative;
+  z-index: 3;
+  margin: 0.5em 0.5em 0;               /* arriba, lados, abajo */
+  padding: 0.5em 3em 0.5em 0.5em;      /* espacio a la derecha para el botón × */
 }
 
 .popup-content {
+  position: relative;
+  z-index: 3;
+  margin: 0.5em;
   padding: 0 1em 1em;
-  overflow-y: auto;       /* this is what makes the content scroll */
+  overflow-y: auto;                    /* permite hacer scroll solo aquí */
+}
+
+.popup-content p {
+  margin: 1.5em 0;                     /* solo margen arriba y abajo para no chocar con el padding lateral */
+  line-height: 1.6;
 }
 
 .popup > button[data-close] {
   position: absolute;
   top: 0.5em;
   right: 0.5em;
-}
-/* DITHERING */
-.work {
-  position: relative;
-  isolation: isolate;
-}
-
-.dither-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  image-rendering: pixelated;
+  z-index: 4;
+  margin: 0.5em;
 }

@@ -50,6 +50,7 @@ const N = BAYER.length;
 function drawDither(canvas, plot, { dark, light, pixelSize = 4, shade }, mouse = null) {
     const w = Math.ceil(plot.clientWidth / pixelSize);
     const h = Math.ceil(plot.clientHeight / pixelSize);
+    if (w === 0 || h === 0) return;   // closed dialog: nothing to draw yet
     canvas.width = w;
     canvas.height = h;
 
@@ -58,7 +59,7 @@ function drawDither(canvas, plot, { dark, light, pixelSize = 4, shade }, mouse =
 
     for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
-            const brightness = shade(x, y, w, h, mouse);   // <- the only changed line
+            const brightness = shade(x, y, w, h, mouse);
             const threshold = (BAYER[y % N][x % N] + 0.5) / (N * N);
             const color = brightness > threshold ? light : dark;
 
@@ -215,4 +216,10 @@ ditherPlot('.thank-you', {
     light: [144, 169, 85],
     pixelSize: 3,
     shade: withCursor(shades.vertical(), { radius: 25, strength: 0.5 }),
+});
+ditherPlot('#about-dialog', {
+    dark: [144, 169, 85],
+    light: [79, 119, 45],
+    pixelSize: 6,
+    shade: shades.vertical(0.25),
 });
