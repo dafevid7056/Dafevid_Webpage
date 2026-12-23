@@ -86,6 +86,76 @@ h1, h2, h3 {
   font-weight: 900; /* Black */
 }
 
+/* -------------------------------------------------------------------------- */
+/*                       POPUP TYPOGRAPHY & HIERARCHY                         */
+/* -------------------------------------------------------------------------- */
+
+.popup > h2 {
+  position: relative;
+  z-index: 3;
+  font-size: 1.35rem;                   /* Down from browser default ~24px */
+  line-height: 1.2;
+  margin: 0.5em 0.5em 0;
+  padding: 0.5em 3em 0.4em 0.5em;
+  border-bottom: 1px solid rgb(144 169 85 / 40%);
+}
+
+.popup-content {
+  position: relative;
+  z-index: 3;
+  font-size: 0.85rem;                    /* ~14.4px base for everything inside */
+  line-height: 1.55;
+  margin: 0.25em 0.5em 0.5em;
+  padding: 0 0.75em 1em;
+  overflow-y: auto;
+}
+
+.popup-content section {
+  margin-bottom: 1.4em;
+}
+
+.popup-content h3 {
+  font-size: 1rem;                      /* Matches 16px, bold Black weight separates it */
+  line-height: 1.3;
+  margin: 1.2em 0 0.4em;
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid rgb(144 169 85 / 35%);
+}
+
+.popup-content h4 {
+  font-size: 0.92rem;
+  font-weight: 400;                     /* Regular weight to step down from h3 */
+  line-height: 1.35;
+  margin: 0.9em 0 0.2em;
+}
+
+.popup-content p {
+  font-size: 0.8125rem;                  /* ~13px */
+  line-height: 1.55;
+  margin: 0.5em 0 0.9em;
+}
+
+.popup-content ul {
+  padding-left: 1.2em;
+  margin: 0.4em 0 0.8em;
+}
+
+.popup-content li {
+  font-size: 0.875rem;                  /* Matches paragraphs */
+  line-height: 1.5;
+  margin-bottom: 0.45em;
+}
+
+.popup > button[data-close] {
+  position: absolute;
+  top: 0.5em;
+  right: 0.5em;
+  z-index: 4;
+  margin: 0.25em;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
 /* LINKS */
 
 /* Default link state */
